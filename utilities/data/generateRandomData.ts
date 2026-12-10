@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { faker } from '@faker-js/faker';
 
 export interface UserData {
@@ -10,10 +11,9 @@ export interface UserData {
 }
 
 export function generateRandomData(): UserData {
-  const timestamp = Date.now();
   const firstname = faker.person.firstName();
   const lastname = faker.person.lastName();
-  const unqEmail = `playwrightts_${timestamp}@gmail.com`;
+  const unqEmail = `playwrightts_${randomUUID()}@example.com`;
   const phone = faker.phone.number(); // 10-digit number
   const pass = faker.internet.password({ length: 7 });
   return {

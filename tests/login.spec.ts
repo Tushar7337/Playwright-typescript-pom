@@ -1,29 +1,28 @@
-import { expect, test } from '@playwright/test';
-import { Pages } from '../pages/pages';
+import { expect, test } from './fixtures';
 import * as data from '../utilities/data/this.json';
+import { getValidCredentials } from '../utilities/data/testCredentials';
 
 test.describe('[@Feature-Login] Verify Login test scenarios', () => {
-  test('[@P1 @Smoke] Verify user login with valid credentials and logout successfully', async ({
+  test('[@P1 @Smoke] Verify user login with valid credentials', async ({
     page,
+    pages,
   }) => {
-    const pages = Pages(page);
+    const credentials = getValidCredentials();
     // Login with valid credentials
     await pages.loginPage.gotoHomePage();
     await pages.loginPage.loginWithCredentials(
-      data.validData.userName,
-      data.validData.password,
+      credentials.userName,
+      credentials.password,
     );
-    // console.log(data.validData.password)
     await expect(page).toHaveURL(
       'https://tutorialsninja.com/demo/index.php?route=account/account',
     );
   });
 
   test('[@P1 @Regression] Verify user is unable to login with invalid credentials', async ({
-    page,
+    pages,
   }) => {
     // Login with invalid credentials
-    const pages = Pages(page);
     await pages.loginPage.gotoHomePage();
     await pages.loginPage.loginWithInvalidCredentials(
       data.invalidData.userName,

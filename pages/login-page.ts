@@ -27,14 +27,14 @@ export class LoginPage extends BasePage {
   }
 
   async loginWithCredentials(userName: string, password: string) {
-    await this.myAccount.click();
-    await this.loginOption.click();
-    await this.emailInput.fill(userName);
-    await this.passwordInput.fill(password);
-    await this.loginButton.click();
+    await this.submitLogin(userName, password);
   }
 
   async loginWithInvalidCredentials(userName: string, password: string) {
+    await this.submitLogin(userName, password);
+  }
+
+  private async submitLogin(userName: string, password: string) {
     await this.myAccount.click();
     await this.loginOption.click();
     await this.emailInput.fill(userName);

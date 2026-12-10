@@ -24,6 +24,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Check code quality
+        run: npm run check
+
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
@@ -32,6 +35,8 @@ jobs:
         run: npm test
         env:
           CI: 'true'
+          TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+          TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
 
       - name: Zip Playwright report
         if: always() && hashFiles('playwright-report/index.html') != ''

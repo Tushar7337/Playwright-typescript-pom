@@ -9,13 +9,29 @@ This repository demonstrates the implementation of the Page Object Model (POM) d
 
 ## Installation
 
-Install Node.js 20.19 or later, then install the project dependencies:
+Install Node.js 20.19 or later, then install the project dependencies and
+Chromium:
 
 ```bash
 npm install
+npx playwright install chromium
 ```
 
-The `postinstall` script automatically downloads Playwright's Chromium browser, so it is ready when installation completes. For a clean install in CI, use `npm ci`; it runs the same browser installation. ESLint, Prettier, and TypeScript checks are installed with the development dependencies.
+For local login, authenticated search, and duplicate-registration tests, copy
+the example environment file and provide credentials for a registered test
+account:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Edit `.env` with the test account's email and password. The actual `.env` file
+is ignored by Git; do not commit real credentials.
+
+In GitHub Actions, configure `TEST_USER_EMAIL` and `TEST_USER_PASSWORD` as
+repository or environment secrets. CI installs Chromium with its system
+dependencies. ESLint, Prettier, and TypeScript checks are installed with the
+development dependencies.
 
 ## Execution
 
