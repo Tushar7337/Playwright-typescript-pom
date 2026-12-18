@@ -10,15 +10,18 @@ test.describe('[@Feature-Search] Verify search products scenario', () => {
     await expect(pages.searchPage.validProduct).toBeVisible();
   });
 
-  test('Search invalid product', async ({ pages }) => {
-    await pages.searchPage.searchForProductWithEnter('Dell');
+  test('Search invalid product', async ({ pages, searchProduct }) => {
+    await searchProduct('Dell');
     await expect(pages.searchPage.searchErrorMessage).toContainText(
       'There is no product that matches the search criteria.',
     );
   });
 
-  test('Search without entering any product', async ({ pages }) => {
-    await pages.searchPage.searchForProductWithEnter('');
+  test('Search without entering any product', async ({
+    pages,
+    searchProduct,
+  }) => {
+    await searchProduct('');
     await expect(pages.searchPage.searchErrorMessage).toBeVisible();
   });
 });
